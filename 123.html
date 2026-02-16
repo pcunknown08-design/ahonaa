@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise ❤️</title>
+    <style>
+        body {
+            /* Soft pink gradient background */
+            background: linear-gradient(180deg, #fff0f5 0%, #ffc0cb 100%);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* The Love Letter - Clickable Start */
+        #folder-gate {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+        #folder-gate:hover {
+            transform: scale(1.15);
+        }
+        .icon {
+            font-size: 120px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        /* Hidden Content Wrapper */
+        #content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        /* Title with Heart Animation */
+        h1 {
+            color: #d63384;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .heart-emoji {
+            display: inline-block;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* The 3 Photos */
+        .photo-gallery {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .photo-gallery img {
+            width: 250px;
+            height: 320px;
+            object-fit: cover;
+            border: 8px solid white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transform: rotate(-3deg);
+            transition: 0.3s;
+        }
+        .photo-gallery img:nth-child(2) { transform: rotate(3deg); }
+        .photo-gallery img:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 50;
+        }
+
+        /* Floating Animation */
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 30px;
+            user-select: none;
+            pointer-events: none;
+            animation: rise 6s linear forwards;
+        }
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="folder-gate" onclick="revealSurprise()">
+        <div class="icon">💌</div>
+        <p style="color: #d63384; font-weight: bold; font-size: 1.5rem;">Heyyy Ahonaaa<br>i ain't your boyfriend<br>but open it</p>
+    </div>
+
+    <div id="content">
+        <h1>THE MOST PRETTIEST <span class="heart-emoji">❤️</span></h1>
+        
+        <div class="photo-gallery">
+            <img src="1.jpg" alt="Photo 1">
+            <img src="2.jpg" alt="Photo 2">
+            <img src="3.jpg" alt="Photo 3">
+        </div>
+    </div>
+
+    <audio id="myMusic">
+        <source src="music1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function revealSurprise() {
+            // 1. Play Music from 3:00 (180 seconds)
+            const audio = document.getElementById('myMusic');
+            audio.currentTime = 180; // Start at 3 minutes
+            audio.play().catch(e => console.log("Music ready after interaction"));
+
+            // 2. Hide Folder, Show Content
+            document.getElementById('folder-gate').style.display = 'none';
+            const mainContent = document.getElementById('content');
+            mainContent.style.display = 'block';
+            setTimeout(() => { mainContent.style.opacity = "1"; }, 50);
+
+            // 3. Start Floating Hearts and Cats
+            setInterval(spawnFloating, 400);
+        }
+
+        function spawnFloating() {
+            const items = ['❤️', '🐱', '💖', '✨', '🐾', '🌸'];
+            const span = document.createElement('span');
+            span.className = 'floating-item';
+            span.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            // Random horizontal position
+            span.style.left = Math.random() * 100 + "vw";
+            // Random animation speed
+            span.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            
+            document.body.appendChild(span);
+
+            // Cleanup
+            setTimeout(() => { span.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
